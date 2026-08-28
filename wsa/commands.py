@@ -85,6 +85,7 @@ def build(args):
         shutil.copy(src_dir / "downloads" / filename, build_dir / "downloads" / filename)
 
     parameters = {}
+    today = datetime.date.today()
     for file in os.listdir(src_dir):
         filename = os.fsdecode(file)
         if filename.endswith(".yaml"):
@@ -163,6 +164,19 @@ def build(args):
             with open(src_dir / "events" / filename) as yaml_stream:
                 html_filename = f"{filename.rsplit(".", 1)[0]}.html"
                 event_params = yaml.safe_load(yaml_stream) | {"html_filename": html_filename}
+                end = event_params.get("to", event_params.get("from"))
+                if isinstance(end, datetime.date):
+                    if end < today:
+                        print("date past")
+                        event_params["state"] = "past"
+                    else:
+                        event_params["state"] = "future"
+                elif isinstance(end, str):
+                    if end[:10] < today.isoformat():
+                        event_params["state"] = "past"
+                    else:
+                        event_params["state"] = "future"
+                print(filename, end, today, event_params["state"])
                 if "body" in event_params or "slides" in event_params:
                     parameters["past"]["pages"].append(event_params | {"link": f"{past_dir}/{html_filename}"})
                     for md in ["body", "announcement"]:

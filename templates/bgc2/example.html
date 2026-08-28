@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Belgische Grasparkieten Club vzw — Tentoonstellingen, verkoop en gemeenschap voor liefhebbers van postuur- en kleurgrasparkieten sinds 1953." />
+  <meta name="keywords" content="grasparkiet, budgie, belgische club, postuurgrasparkiet, kleurgrasparkiet, tentoonstelling, vogel, bgc" />
+  <title>Belgische Grasparkieten Club vzw — BGC</title>
+  <link rel="icon" href="https://grasparkiet-bgc.be/favicon.ico" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            bgc: {
+              green: '#2d6a4f',
+              'green-light': '#52b788',
+              'green-dark': '#1b4332',
+              yellow: '#ffd60a',
+              'yellow-light': '#ffe66d',
+              cream: '#f8f9fa',
+              charcoal: '#1b1b1e'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; }
+    .hero-overlay {
+      background: linear-gradient(135deg, rgba(27, 67, 50, 0.85) 0%, rgba(45, 106, 79, 0.6) 50%, rgba(255, 214, 10, 0.2) 100%);
+    }
+    .card-hover { transition: transform .25s ease, box-shadow .25s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0, 0, 0, .15); }
+    .nav-link { position: relative; transition: color .2s ease; }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+      background: #ffd60a; transition: width .25s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in-up { animation: fadeInUp .6s ease-out forwards; }
+    .event-item.hidden { display: none; }
+    .lightbox {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,.9); display: flex; align-items: center; justify-content: center;
+      z-index: 100; opacity: 0; pointer-events: none; transition: opacity .3s ease;
+    }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
+    .lightbox img { max-width: 90%; max-height: 85%; border-radius: 12px; box-shadow: 0 8px 40px rgba(0,0,0,.5); }
+  </style>
+</head>
+
+<body class="text-bgc-charcoal bg-bgc-cream">
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav id="navbar" class="fixed top-0 inset-x-0 z-50 bg-bgc-green-dark/95 backdrop-blur-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#home" class="flex items-center space-x-2">
+          <span class="text-2xl">🦜</span>
+          <span class="text-white font-bold text-lg tracking-wide">BGC</span>
+          <span class="hidden md:inline text-bgc-green-light text-sm font-medium">Belgische Grasparkieten Club</span>
+        </a>
+        <ul class="hidden lg:flex items-center space-x-8">
+          <li><a href="#home" class="nav-link text-white/90 hover:text-white text-sm font-medium">Home</a></li>
+          <li><a href="#about" class="nav-link text-white/90 hover:text-white text-sm font-medium">Over Ons</a></li>
+          <li><a href="#events" class="nav-link text-white/90 hover:text-white text-sm font-medium">Kalender</a></li>
+          <li><a href="#gallery" class="nav-link text-white/90 hover:text-white text-sm font-medium">Galerij</a></li>
+          <li><a href="#membership" class="nav-link text-white/90 hover:text-white text-sm font-medium">Lid Worden</a></li>
+          <li><a href="#contact" class="nav-link text-white/90 hover:text-white text-sm font-medium">Contact</a></li>
+        </ul>
+        <div class="flex items-center space-x-3">
+          <a href="#membership" class="bg-bgc-yellow hover:bg-bgc-yellow-light text-bgc-green-dark font-bold text-sm px-5 py-2.5 rounded-full transition-colors shadow-md">Word Lid</a>
+          <button id="mobile-toggle" class="lg:hidden text-white p-2" aria-label="Menu openen">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden bg-bgc-green-dark border-t border-white/10">
+      <ul class="px-4 py-3 space-y-2">
+        <li><a href="#home" class="block text-white/90 hover:text-white py-2 text-sm">Home</a></li>
+        <li><a href="#about" class="block text-white/90 hover:text-white py-2 text-sm">Over Ons</a></li>
+        <li><a href="#events" class="block text-white/90 hover:text-white py-2 text-sm">Kalender</a></li>
+        <li><a href="#gallery" class="block text-white/90 hover:text-white py-2 text-sm">Galerij</a></li>
+        <li><a href="#membership" class="block text-white/90 hover:text-white py-2 text-sm">Lid Worden</a></li>
+        <li><a href="#contact" class="block text-white/90 hover:text-white py-2 text-sm">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center text-white pt-16">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1525539115961-6e0e78e201b6?auto=format&fit=crop&w=1920&q=80" alt="Kleurrijke grasparkieten" class="w-full h-full object-cover" />
+      <div class="hero-overlay absolute inset-0"></div>
+    </div>
+    <div class="relative z-10 text-center px-4 max-w-4xl mx-auto fade-in-up">
+      <p class="text-bgc-yellow-light font-semibold tracking-widest uppercase text-sm mb-4">Sinds 1953</p>
+      <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">De Belgische Grasparkieten Club</h1>
+      <p class="text-lg md:text-xl mb-8 font-light text-gray-100 max-w-2xl mx-auto">
+        Waar liefde voor vogels samenkomen. Tentoonstellingen, verkoop, en een warme gemeenschap voor postuur- en kleurgrasparkieten liefhebbers.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#events" class="bg-bgc-yellow hover:bg-bgc-yellow-light text-bgc-green-dark font-bold py-3.5 px-8 rounded-full transition-colors shadow-lg">Bekijk Evenementen</a>
+        <a href="#membership" class="border-2 border-white hover:bg-white hover:text-bgc-green-dark font-bold py-3.5 px-8 rounded-full transition-colors">Word Lid</a>
+      </div>
+    </div>
+    <a href="#about" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/70 animate-bounce" aria-label="Scroll naar beneden">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
+    </a>
+  </section>
+
+  <!-- ===================== WHAT WE DO ===================== -->
+  <section id="about" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-bgc-green-dark mb-4">Wat doen wij?</h2>
+        <div class="w-20 h-1 bg-bgc-yellow mx-auto mb-4"></div>
+        <p class="text-gray-600 max-w-2xl mx-auto">De BGC verenigt kwekers en liefhebbers van grasparkieten in heel België en daarbuiten. Ontdek onze drie pijlers:</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card-hover bg-bgc-cream rounded-2xl p-8 border border-gray-100">
+          <div class="w-14 h-14 bg-bgc-green-light/20 rounded-full flex items-center justify-center mb-6"><span class="text-3xl">🏆</span></div>
+          <h3 class="text-xl font-bold text-bgc-green-dark mb-3">Tentoonstellingen</h3>
+          <p class="text-gray-600 leading-relaxed">Van lokale babyshows tot het <strong>Open Internationaal Belgisch Kampioenschap</strong>. Bereid uw vogels voor en toon ze aan de wereld.</p>
+        </div>
+        <div class="card-hover bg-bgc-cream rounded-2xl p-8 border border-gray-100">
+          <div class="w-14 h-14 bg-bgc-yellow/20 rounded-full flex items-center justify-center mb-6"><span class="text-3xl">🛒</span></div>
+          <h3 class="text-xl font-bold text-bgc-green-dark mb-3">Verkoop & Uitwisseling</h3>
+          <p class="text-gray-600 leading-relaxed">Jaarlijkse <strong>Internationale Grasparkietenverkoop</strong> en ring-distributie (2027 ringen nu beschikbaar).</p>
+        </div>
+        <div class="card-hover bg-bgc-cream rounded-2xl p-8 border border-gray-100">
+          <div class="w-14 h-14 bg-bgc-green/20 rounded-full flex items-center justify-center mb-6"><span class="text-3xl">🤝</span></div>
+          <h3 class="text-xl font-bold text-bgc-green-dark mb-3">Gemeenschap</h3>
+          <p class="text-gray-600 leading-relaxed">Familiekwissen, promotie/degradatie-systemen, en expert advies voor zowel beginners als topsporters.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EVENTS CALENDAR ===================== -->
+  <section id="events" class="py-24 bg-bgc-green-dark text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Evenementenkalender</h2>
+        <div class="w-20 h-1 bg-bgc-yellow mx-auto mb-4"></div>
+        <p class="text-white/70 max-w-2xl mx-auto">Bekijk wat eraan komt — tentoonstellingen, verkopen, en leuke clubactiviteiten.</p>
+      </div>
+      <div class="flex justify-center gap-3 mb-12">
+        <button class="event-filter active bg-bgc-yellow text-bgc-green-dark font-semibold px-5 py-2 rounded-full text-sm transition" data-filter="upcoming">Komende</button>
+        <button class="event-filter bg-white/10 hover:bg-white/20 text-white font-medium px-5 py-2 rounded-full text-sm transition" data-filter="past">Terugblik</button>
+      </div>
+      <div class="max-w-4xl mx-auto space-y-4" id="events-list">
+
+        <!-- UPCOMING -->
+        <div class="event-item upcoming" data-date="2025-09-26">
+          <div class="flex flex-col md:flex-row items-start md:items-center gap-4 bg-white/5 hover:bg-white/10 rounded-xl p-6 border-l-4 border-bgc-yellow transition-colors">
+            <div class="flex-shrink-0 text-center min-w-[80px]"><span class="block text-2xl font-bold text-bgc-yellow">26</span><span class="text-sm text-white/60 uppercase">Sep 2025</span></div>
+            <div class="flex-grow"><h3 class="font-bold text-lg text-white">1° Familiekwis</h3><p class="text-white/60 text-sm mt-1">Een gezellige kwis voor het hele gezin.</p></div>
+            <a href="#" class="text-bgc-yellow hover:text-bgc-yellow-light text-sm font-medium flex items-center gap-1">Details <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+          </div>
+        </div>
+
+        <div class="event-item upcoming" data-date="2025-09-27">
+          <div class="flex flex-col md:flex-row items-start md:items-center gap-4 bg-white/5 hover:bg-white/10 rounded-xl p-6 border-l-4 border-bgc-yellow transition-colors">
+            <div class="flex-shrink-0 text-center min-w-[80px]"><span class="block text-2xl font-bold text-bgc-yellow">27</span><span class="text-sm text-white/60 uppercase">Sep 2025</span></div>
+            <div class="flex-grow"><h3 class="font-bold text-lg text-white">Belgian Budgie Fest</h3><p class="text-white/60 text-sm mt-1">09:00 - 17:00 — Inschrijven voor 20 september 2025!</p><span class="inline-block mt-2 bg-red-500/20 text-red-300 text-xs font-semibold px-3 py-1 rounded-full">Snel inschrijven!</span></div>
+            <a href="#" class="text-bgc-yellow hover:text-bgc-yellow-light text-sm font-medium flex items-center gap-1">Details <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+          </div>
+        </div>
+
+        <div class="event-item upcoming" data-date="2025-10-19">
+          <div class="flex flex-col md:flex-row items-start md:items-center gap-4 bg-white/5 hover:bg-white/10 rounded-xl p-6 border-l-4 border-bgc-green-light transition-colors">
+            <div class="flex-shrink-0 text-center min-w-[80px]"><span class="block text-2xl font-bold text-bgc-yellow">19</span><span class="text-sm text-white/60 uppercase">Okt 2025</span></div>
+            <div class="flex-grow"><h3 class="font-bold text-lg text-white">Promotie / Degradatie Punten 2025</h3><p class="text-white/60 text-sm mt-1">Jaarlijkse promotie en degradatie van kwekers.</p></div>
+            <a href="#" class="text-bgc-yellow hover:text-bgc-yellow-light text-sm font-medium flex items-center gap-1">Details <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+          </div>
+        </div>
+
+        <div class="event-item upcoming" data-date="2026-01-16">
+          <div class="flex flex-col md:flex-row items-start md:items-center gap-4 bg-white/5 hover:bg-white/10 rounded-xl p-6 border-l-4 border-bgc-green-light transition-colors">
+            <div class="flex-shrink-0 text-center min-w-[80px]"><span class="block text-2xl font-bold text-bgc-yellow">16</span><span class="text-sm text-white/60 uppercase">Jan 2026</span></div>
+            <div class="flex-grow"><h3 class="font-bold text-lg text-white">73e Mondial COM 2026</h3><p class="text-white/60 text-sm mt-1">16/01 — 18/01/2026. Het wereldkampioenschap voor vogelliefhebbers.</p></div>
+            <a href="#" class="text-bgc-yellow hover:text-bgc-yellow-light text-sm font-medium flex items-center gap-1">Details <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+          </div>
+        </div>
+
+        <div class="event-item upcoming" data-date="2026-05-16">
+          <div class="flex flex-col md:flex-row items-start md:items-center gap-4 bg-white/5 hover:bg-white/10 rounded-xl p-6 border-l-4 border-bgc-yellow transition-colors">
+            <div class="flex-shrink-0 text-center min-w-[80px]"><span class="block text-2xl font-bold text-bgc-yellow">16</span><span class="text-sm text-white/60 uppercase">Mei 2026</span></div>
+            <div class="flex-grow"><h3 class="font-bold text-lg text-white">Open Babyshow Postuurgrasparkieten & Jongvogelshow Kleurgrasparkieten</h3><p class="text-white/60 text-sm mt-1">Laat uw jonge talenten schitteren!</p></div>
+            <a href="#" class="text-bgc-yellow hover:text-bgc-yellow-light text-sm font-medium flex items-center gap-1">Details <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+          </div>
+        </div>
+
+        <div class="event-item upcoming" data-date="2026-06-13">
+          <div class="flex flex-col md:flex-row items-start md:items-center gap-4 bg-white/5 hover:bg-white/10 rounded-xl p-6 border-l-4 border-bgc-green-light transition-colors">
+            <div class="flex-shrink-0 text-center min-w-[80px]"><span class="block text-2xl font-bold text-bgc-yellow">13</span><span class="text-sm text-white/60 uppercase">Jun 2026</span></div>
+            <div class="flex-grow"><h3 class="font-bold text-lg text-white">Internationale Grasparkietenverkoop</h3><p class="text-white/60 text-sm mt-1">De grootste verkoopbeurs van het jaar.</p></div>
+            <a href="#" class="text-bgc-yellow hover:text-bgc-yellow-light text-sm font-medium flex items-center gap-1">Details <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+          </div>
+        </div>
+
+        <div class="event-item upcoming" data-date="2026-06-16">
+          <div class="flex flex-col md:flex-row items-start md:items-center gap-4 bg-white/5 hover:bg-white/10 rounded-xl p-6 border-l-4 border-bgc-green-light transition-colors">
+            <div class="flex-shrink-0 text-center min-w-[80px]"><span class="block text-2xl font-bold text-bgc-yellow">16</span><span class="text-sm text-white/60 uppercase">Jun 2026</span></div>
+            <div class="flex-grow"><h3 class="font-bold text-lg text-white">Ringen / Bagues 2027</h3><p class="text-white/60 text-sm mt-1">16/06/2026 — 31/01/2027. <a href="https://grasparkiet-bgc.be/downloads/ringen2027.pdf" class="text-bgc-yellow underline">Ringbestelformulier</a></p></div>
+          </div>
+        </div>
+
+        <div class="event-item upcoming" data-date="2026-08-15">
+          <div class="flex flex-col md:flex-row items-start md:items-center gap-4 bg-white/5 hover:bg-white/10 rounded-xl p-6 border-l-4 border-bgc-yellow transition-colors">
+            <div class="flex-shrink-0 text-center min-w-[80px]"><span class="block text-2xl font-bold text-bgc-yellow">15</span><span class="text-sm text-white/60 uppercase">Aug 2026</span></div>
+            <div class="flex-grow"><h3 class="font-bold text-lg text-white">Open Internationaal Belgisch Kampioenschap</h3><p class="text-white/60 text-sm mt-1">15/08 — 16/08/2026. Postuurgrasparkieten en Kleurgrasparkieten.</p></div>
+            <a href="#" class="text-bgc-yellow hover:text-bgc-yellow-light text-sm font-medium flex items-center gap-1">Details <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+          </div>
+        </div>
+
+        <!-- PAST EVENTS -->
+        <div class="event-item past hidden" data-date="2025-08-16">
+          <div class="flex flex-col md:flex-row items-start md:items-center gap-4 bg-white/5 hover:bg-white/10 rounded-xl p-6 border-l-4 border-gray-500 transition-colors">
+            <div class="flex-shrink-0 text-center min-w-[80px]"><span class="block text-2xl font-bold text-white/50">16</span><span class="text-sm text-white/40 uppercase">Aug 2025</span></div>
+            <div class="flex-grow"><h3 class="font-bold text-lg text-white/70">Open Belgisch Kampioenschap Postuur & Kleur Grasparkieten</h3><p class="text-white/40 text-sm mt-1">16/08 — 17/08/2025.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GALLERY PREVIEW ===================== -->
+  <section id="gallery" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-bgc-green-dark mb-4">Galerij</h2>
+        <div class="w-20 h-1 bg-bgc-yellow mx-auto mb-4"></div>
+        <p class="text-gray-600 max-w-2xl mx-auto">Een blik op recente tentoonstellingen, kampioenen en clubmomenten.</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="gallery-grid">
+        <div class="overflow-hidden rounded-xl cursor-pointer gallery-item" data-large="">
+          <img src="https://images.unsplash.com/photo-1585776775541-2f4880eee7e9?auto=format&fit=crop&w=600&q=80" alt="Grasparkiet blauw" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300" />
+        </div>
+        <div class="overflow-hidden rounded-xl cursor-pointer gallery-item" data-large="">
+          <img src="https://images.unsplash.com/photo-1615465816354-19437b4f4b69?auto=format&fit=crop&w=600&q=80" alt="Grasparkiet groen" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300" />
+        </div>
+        <div class="overflow-hidden rounded-xl cursor-pointer gallery-item" data-large="">
+          <img src="https://images.unsplash.com/photo-1593784934114-2d6b5d3e3e3e?auto=format&fit=crop&w=600&q=80" alt="Grasparkiet geel" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300" />
+        </div>
+        <div class="overflow-hidden rounded-xl cursor-pointer gallery-item" data-large="">
+          <img src="https://images.unsplash.com/photo-1551968775-5928dd7c4e0d?auto=format&fit=crop&w=600&q=80" alt="Grasparkiet kweek" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300" />
+        </div>
+        <div class="overflow-hidden rounded-xl cursor-pointer gallery-item" data-large="">
+          <img src="https://images.unsplash.com/photo-1534447632516-2e2e9a33e02e?auto=format&fit=crop&w=600&q=80" alt="Vogelshow" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300" />
+        </div>
+        <div class="overflow-hidden rounded-xl cursor-pointer gallery-item" data-large="">
+          <img src="https://images.unsplash.com/photo-1452573782593-74a52ece2050?auto=format&fit=crop&w=600&q=80" alt="Budgie close-up" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300" />
+        </div>
+        <div class="overflow-hidden rounded-xl cursor-pointer gallery-item" data-large="">
+          <img src="https://images.unsplash.com/photo-1518715308788-302753657d38?auto=format&fit=crop&w=600&q=80" alt="Gele grasparkiet" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300" />
+        </div>
+        <div class="overflow-hidden rounded-xl cursor-pointer gallery-item" data-large="">
+          <img src="https://images.unsplash.com/photo-1604676527371-9bbda3e2b0c2?auto=format&fit=crop&w=600&q=80" alt="Witte grasparkiet" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MEMBERSHIP ===================== -->
+  <section id="membership" class="py-24 bg-bgc-cream">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-bgc-green-dark mb-4">Word Lid</h2>
+        <div class="w-20 h-1 bg-bgc-yellow mx-auto mb-4"></div>
+        <p class="text-gray-600 max-w-2xl mx-auto">Sluit u aan bij de oudste grasparkietenclub van België en geniet van exclusieve voordelen.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <!-- Benefits -->
+        <div class="space-y-4">
+          <div class="flex items-start gap-3"><span class="text-bgc-green text-2xl">✓</span><div><h4 class="font-semibold text-bgc-green-dark">Exclusieve Kweekringen</h4><p class="text-gray-600 text-sm">Toegang tot geregistreerde BGC-ring-serie.</p></div></div>
+          <div class="flex items-start gap-3"><span class="text-bgc-green text-2xl">✓</span><div><h4 class="font-semibold text-bgc-green-dark">Nieuwsbrief & Magazine</h4><p class="text-gray-600 text-sm">Regelmatige tips, kweekadvies en clubnieuws.</p></div></div>
+          <div class="flex items-start gap-3"><span class="text-bgc-green text-2xl">✓</span><div><h4 class="font-semibold text-bgc-green-dark">Korting op Tentoonstellingen</h4><p class="text-gray-600 text-sm">Verminderde inschrijfgelden voor alle BGC-evenementen.</p></div></div>
+          <div class="flex items-start gap-3"><span class="text-bgc-green text-2xl">✓</span><div><h4 class="font-semibold text-bgc-green-dark">Toegang tot Expertnetwerk</h4><p class="text-gray-600 text-sm">Stel vragen aan ervaren kwekers en keurmeesters.</p></div></div>
+        </div>
+        <!-- Signup Form -->
+        <form class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100" onsubmit="event.preventDefault(); alert('Bedankt voor uw interesse! Wij nemen spoedig contact met u op.'); this.reset();">
+          <h3 class="text-xl font-bold text-bgc-green-dark mb-4">Inschrijven</h3>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Naam</label>
+              <input type="text" required placeholder="Uw volledige naam" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-bgc-green focus:outline-none focus:ring-2 focus:ring-bgc-green/20 transition" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">E-mailadres</label>
+              <input type="email" required placeholder="naam@email.be" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-bgc-green focus:outline-none focus:ring-2 focus:ring-bgc-green/20 transition" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Interesse-niveau</label>
+              <select class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-bgc-green focus:outline-none focus:ring-2 focus:ring-bgc-green/20 transition">
+                <option>Beginner — mijn eerste vogels</option>
+                <option>Gevorderd — actief kweker</option>
+                <option>Expert — tentoonsteller</option>
+                <option>Liefhebber — puur voor het plezier</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full bg-bgc-green hover:bg-bgc-green-light text-white font-bold py-3 rounded-lg transition-colors shadow-md">Verstuur Inschrijving</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER / CONTACT ===================== -->
+  <footer id="contact" class="bg-bgc-green-dark text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8 mb-12">
+        <!-- About -->
+        <div>
+          <div class="flex items-center space-x-2 mb-4"><span class="text-2xl">🦜</span><span class="font-bold text-lg">BGC</span></div>
+          <p class="text-white/60 text-sm leading-relaxed">De Belgische Grasparkieten Club vzw verenigt kwekers en liefhebbers van postuur- en kleurgrasparkieten sinds 1953.</p>
+        </div>
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-wide mb-4 text-bgc-yellow">Snelle Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#home" class="text-white/60 hover:text-white transition">Home</a></li>
+            <li><a href="#about" class="text-white/60 hover:text-white transition">Over Ons</a></li>
+            <li><a href="#events" class="text-white/60 hover:text-white transition">Kalender</a></li>
+            <li><a href="#gallery" class="text-white/60 hover:text-white transition">Galerij</a></li>
+            <li><a href="#membership" class="text-white/60 hover:text-white transition">Lid Worden</a></li>
+            <li><a href="https://grasparkiet-bgc.be/downloads/ringen2027.pdf" class="text-white/60 hover:text-white transition">Ringbestelformulier 2027</a></li>
+          </ul>
+        </div>
+        <!-- Social / Contact -->
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-wide mb-4 text-bgc-yellow">Volg Ons</h4>
+          <a href="https://www.facebook.com/Belgischegrasparkietenclub" class="inline-flex items-center gap-2 text-white/60 hover:text-white transition text-sm mb-3" target="_blank" rel="noopener">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook
+          </a>
+          <p class="text-white/40 text-sm mt-4">Website: <a href="https://grasparkiet-bgc.be" class="hover:text-white transition">grasparkiet-bgc.be</a></p>
+        </div>
+      </div>
+      <div class="border-t border-white/10 pt-8 text-center text-white/40 text-sm">
+        <p>&copy; 2025 Belgische Grasparkieten Club vzw. Alle rechten voorbehouden. | <a href="#" class="hover:text-white transition">Privacybeleid</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== LIGHTBOX ===================== -->
+  <div class="lightbox" id="lightbox">
+    <img src="" alt="Vergrote afbeelding" id="lightbox-img" />
+  </div>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // Navbar shrink on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) navbar.classList.add('shadow-lg');
+      else navbar.classList.remove('shadow-lg');
+    });
+
+    // Event filter
+    const filters = document.querySelectorAll('.event-filter');
+    const items = document.querySelectorAll('.event-item');
+    filters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filters.forEach(f => {
+          f.classList.remove('active', 'bg-bgc-yellow', 'text-bgc-green-dark');
+          f.classList.add('bg-white/10', 'text-white');
+        });
+        btn.classList.add('active', 'bg-bgc-yellow', 'text-bgc-green-dark');
+        btn.classList.remove('bg-white/10', 'text-white');
+
+        const filter = btn.dataset.filter;
+        items.forEach(item => {
+          if (item.classList.contains(filter)) item.classList.remove('hidden');
+          else item.classList.add('hidden');
+        });
+      });
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('.gallery-item img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src.replace('w=600', 'w=1200');
+        lightbox.classList.add('open');
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+  </script>
+
+</body>
+</html>

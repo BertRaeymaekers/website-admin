@@ -1,0 +1,34 @@
+{% extends "html.j2" %}
+
+{% block content %}
+    <div class="left-column">
+      <h1>{{ title }}</h1>
+      {% if body is defined %}
+      <h2>Terugblik/Rétrospective: <a href="/past/{{ html_filename }}">hier/ici</a>.</h2>
+      {% endif %}
+      {% if announcement is defined %}{{ announcement|safe }}{% endif %}
+      {% if download is defined %}
+      {% set downloads = [download] %}
+      {% endif %}
+      <h2>Downloads</h2>
+      <ul class="card-list">
+      {% for download in downloads %}
+        <li class="card"><a href="{{ download.link }}">{{ download.txt }}</a></li>
+      {% endfor %}
+      </ul>
+      {% if slides  %}
+      <h2>Foto's</h2>
+      <div class="slideshow">
+        {% for slide_conf in slides %}
+          {% if slide_conf.link is defined %}
+          <a href="{{ slide_conf.link }}">
+          {% endif %}
+          <img class="slides" src="../img/{{ slide_conf.img }}" alt="{{ slide_conf.txt }}" sizes="75vw">
+          {% if slide_conf.link is defined %}
+          </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+{% endblock %}
