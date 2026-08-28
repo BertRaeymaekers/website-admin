@@ -97,8 +97,11 @@ def build(args):
                 if fn_parts[0] in extra_params and "downloads" in extra_params[fn_parts[0]]:
                     pattern = re.compile(extra_params[fn_parts[0]]["downloads"]["regex"])
                     for download_file in sorted(os.listdir(build_dir / "downloads"), reverse=True):
-                        if pattern.match(download_file):
-                            downloads[download_file] = f"/downloads/{download_file}"
+                        match = pattern.match(download_file)
+                        if match:
+                            title = extra_params[fn_parts[0]]["downloads"].get("title", download_file)
+                            title_name = match.expand(title)
+                            downloads[title_name] = f"/downloads/{download_file}"
                 if fn_parts[0] in extra_params and "images" in extra_params[fn_parts[0]]:
                     pattern = re.compile(extra_params[fn_parts[0]]["images"]["regex"])
                     for image_file in sorted(os.listdir(build_dir / "img"), reverse=True):

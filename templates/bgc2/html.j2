@@ -11,10 +11,12 @@
     var userLang = navigator.language || navigator.userLanguage; 
   </script>
 
-  <header style="background-image: '/logo.png'">
+  <header>
+    <img src="/logo.png" alt="BGC vzw" style="float: left;">
+    <img src="/logo.png" alt="BGC vzw" style="float: right;">
     {% if header is defined %}
       {% if header.img is defined %}
-      <img src="/{{header.img}}" alt="{{ header.txt if header.txt is defined else title }}">
+      <img src="/{{header.img}}" alt="{{ header.txt if header.txt is defined else title }}" srcset="{{ header.srcset if header.srcset is defined else '' }}" sizes="{{ header.sizes if header.sizes is defined else '80vw' }}" style="float: center;">
       {% elif header.txt is defined %}
       <h1>{{ header.txt }}</h1>
       {% else %}
