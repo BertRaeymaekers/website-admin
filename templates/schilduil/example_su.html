@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bert Raeymaekers — Avian Hub</title>
+    <style>
+        /* ============================================
+           Reset & Base
+           ============================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-cream: #faf8f5;
+            --text-dark: #2c2c2c;
+            --text-light: #6b6b6b;
+
+            /* LZ023 — warm yellow/gold (canaries) */
+            --lz-primary: #d4a017;
+            --lz-secondary: #fff8e7;
+            --lz-hover: #c4910e;
+
+            /* Schilduil — teal-green (genetics) */
+            --su-primary: #2d8270;
+            --su-secondary: #e8f3f1;
+            --su-hover: #256e5e;
+
+            /* BR23 — royal blue/gold (budgerigars) */
+            --br-primary: #2541b2;
+            --br-secondary: #edf0fb;
+            --br-hover: #1d3499;
+
+            --radius-card: 12px;
+            --transition: 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           Header
+           ============================================ */
+        header.site-header {
+            text-align: center;
+            padding: 3rem 1.5rem 2rem;
+        }
+
+        header.site-header h1 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        header.site-header p.tagline {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* ============================================
+           Cards Container
+           ============================================ */
+        .cards-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        /* ============================================
+           Individual Card
+           ============================================ */
+        .portal-card {
+            flex: 1 1 320px;
+            min-width: 280px;
+            max-width: 380px;
+            background: #fff;
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            transition: transform var(--transition), box-shadow var(--transition);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+        }
+
+        /* Card Banner Area */
+        .card-banner {
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .card-banner img {
+            max-height: 90px;
+            max-width: 90px;
+            object-fit: contain;
+        }
+
+        .card-banner .emoji-fallback {
+            font-size: 3rem;
+        }
+
+        /* Per-site banner backgrounds */
+        .card-lz .card-banner {
+            background: linear-gradient(135deg, var(--lz-secondary), #ffeec4);
+        }
+
+        .card-su .card-banner {
+            background: linear-gradient(135deg, var(--su-secondary), #d4ebe7);
+        }
+
+        .card-br .card-banner {
+            background: linear-gradient(135deg, var(--br-secondary), #dde3f8);
+        }
+
+        /* Card Body */
+        .card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-body .site-code {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .card-lz .site-code { color: var(--lz-primary); }
+        .card-su .site-code { color: var(--su-primary); }
+        .card-br .site-code { color: var(--br-primary); }
+
+        .card-body h2 {
+            font-size: 1.35rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-body p.description {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        /* Card Button */
+        .card-btn {
+            display: inline-block;
+            text-align: center;
+            padding: 0.7rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            color: #fff;
+            transition: background var(--transition);
+        }
+
+        .card-lz .card-btn { background: var(--lz-primary); }
+        .card-lz .card-btn:hover { background: var(--lz-hover); }
+
+        .card-su .card-btn { background: var(--su-primary); }
+        .card-su .card-btn:hover { background: var(--su-hover); }
+
+        .card-br .card-btn { background: var(--br-primary); }
+        .card-br .card-btn:hover { background: var(--br-hover); }
+
+        /* Card Tag List */
+        .tag-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .tag-list li {
+            font-size: 0.78rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            background: #f0f0f0;
+            color: #555;
+        }
+
+        .card-lz .tag-list li { background: var(--lz-secondary); color: #8a6a10; }
+        .card-su .tag-list li { background: var(--su-secondary); color: #1a5a4d; }
+        .card-br .tag-list li { background: var(--br-secondary); color: #2a3f8f; }
+
+        /* ============================================
+           Footer
+           ============================================ */
+        footer.site-footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: var(--text-dark);
+            color: #ccc;
+            font-size: 0.85rem;
+        }
+
+        footer.site-footer a {
+            color: #8ab4f8;
+            text-decoration: none;
+        }
+
+        footer.site-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ============================================
+           Language Toggle (optional)
+           ============================================ */
+        .lang-toggle {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .lang-toggle button {
+            background: none;
+            border: 1px solid #ccc;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin: 0 0.2rem;
+            transition: all var(--transition);
+        }
+
+        .lang-toggle button.active {
+            background: var(--text-dark);
+            color: #fff;
+            border-color: var(--text-dark);
+        }
+
+        /* ============================================
+           Responsive
+           ============================================ */
+        @media (max-width: 900px) {
+            .cards-wrapper {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .portal-card {
+                max-width: 420px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header">
+    <h1>Bert Raeymaekers</h1>
+    <p class="tagline">Aviary · Genetics · Exhibition — Three passions, one hub</p>
+    <div class="lang-toggle" style="margin-top: 1rem;">
+        <button class="active" onclick="setLang('en')">EN</button>
+        <button onclick="setLang('nl')">NL</button>
+    </div>
+</header>
+
+<!-- ===================== PORTAL CARDS ===================== -->
+<div class="cards-wrapper">
+
+    <!-- ===== LZ023 — Canaries, Bengalese & Native Birds ===== -->
+    <a href="https://www.lz023.org" class="portal-card card-lz">
+        <div class="card-banner">
+            <!-- Replace with your canary logo -->
+            <span class="emoji-fallback">🐤</span>
+            <!-- Or use: <img src="/logos/lz023_logo.png" alt="LZ023 logo"> -->
+        </div>
+        <div class="card-body">
+            <span class="site-code">LZ023</span>
+            <h2 data-en="Canaries, Bengalese & Native Birds" data-nl="Kanaries, Benegaalse & Inheemse Vogels">
+                Canaries, Bengalese & Native Birds
+            </h2>
+            <p class="description" data-en="My personal aviary dedicated to canary breeding, Bengalese finches, and indigenous European birds. Photos, breeding records, and care guides." data-nl="Mijn persoonlijke volière gewijd aan kanariefok, Benegaalse vinken en inheemse Europese vogels. Foto's, fokregisters en verzorgingsgidsen.">
+                My personal aviary dedicated to canary breeding, Bengalese finches, and indigenous European birds. Photos, breeding records, and care guides.
+            </p>
+            <ul class="tag-list">
+                <li>Canaries</li>
+                <li>Bengalese</li>
+                <li>Native birds</li>
+                <li>Photos</li>
+            </ul>
+            <span class="card-btn">Visit LZ023 →</span>
+        </div>
+    </a>
+
+    <!-- ===== Schilduil — Avian Genetics ===== -->
+    <a href="https://www.schilduil.org" class="portal-card card-su">
+        <div class="card-banner">
+            <!-- Your redesigned schilduil owl-tortoise logo -->
+            <img src="/logos/schilduil_teal.png" alt="Schilduil logo"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="emoji-fallback" style="display:none;">🦉🐢</span>
+        </div>
+        <div class="card-body">
+            <span class="site-code">SCHILDUIL</span>
+            <h2 data-en="Avian Genetics Resources" data-nl="Genetica voor Vogelkwekers">
+                Avian Genetics Resources
+            </h2>
+            <p class="description" data-en="Comprehensive genetic tools and databases for budgerigar and finch breeders. Punnett calculators, mutation galleries, inheritance charts, and scientific references." data-nl="Uitgebreide genetische hulpmiddelen en databases voor grasparkiet- en vinkenkwekers. Punnett-calculators, mutatiegalerijen, erfelijkheidstabellen en wetenschappelijke referenties.">
+                Comprehensive genetic tools and databases for budgerigar and finch breeders. Punnett calculators, mutation galleries, inheritance charts, and scien

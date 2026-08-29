@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bert Raeymaekers - BGC BR23 | Grasparkietkwekerij</title>
+    <style>
+        :root {
+            --primary-green: #2d5a4f;
+            --gold-accent: #c9a66b;
+            --cream-bg: #faf8f5;
+            --dark-text: #2c2c2c;
+            --light-text: #666;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--cream-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: var(--primary-green);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .breeder-name {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .band-code {
+            color: var(--gold-accent);
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+        
+        nav {
+            background: var(--gold-accent);
+            padding: 0.75rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: var(--dark-text);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover {
+            background: rgba(255,255,255,0.3);
+            border-radius: 4px;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(45,90,79,0.7), rgba(45,90,79,0.7)), url('budgerigar-hero.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        h3 {
+            color: var(--primary-green);
+            border-bottom: 2px solid var(--gold-accent);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .bird-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .bird-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .bird-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        
+        .bird-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .bird-info {
+            padding: 1rem;
+        }
+        
+        .champion-badge {
+            background: var(--gold-accent);
+            color: var(--dark-text);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+        
+        .achievements-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .achievements-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .achievements-list strong {
+            color: var(--primary-green);
+        }
+        
+        .contact-section {
+            background: var(--primary-green);
+            color: white;
+        }
+        
+        .contact-section h3 {
+            color: var(--gold-accent);
+            border-bottom-color: var(--gold-accent);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .contact-item {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        footer {
+            background: var(--dark-text);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            .breeder-name {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 class="breeder-name">Bert Raeymaekers</h1>
+        <p class="band-code">BGC BR23</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#vogels">Vogels</a></li>
+            <li><a href="#prestaties">Prestaties</a></li>
+            <li><a href="#over">Over Mij</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <div class="hero">
+        <h2>Belgische Grasparkieten Club</h2>
+        <p>Lid van de BGC | Kwaliteit & Traditie</p>
+    </div>
+    
+    <div class="container">
+        <section id="vogels">
+            <h3>Onze Kampioensvogels</h3>
+            <div class="bird-grid">
+                <div class="bird-card">
+                    <img src="https://www.grasparkiet-bgc.be/img/KA_Bert_Raeymaekers.png" alt="Kampioensvogel">
+                    <div class="bird-info">
+                        <strong>Kampioen Mannetje</strong>
+                        <span class="champion-badge">Nationaal Kampioen</span>
+                    </div>
+                </div>
+                <div class="bird-card">
+                    <img src="placeholder-female.jpg" alt="Kampioensduif">
+                    <div class="bird-info">
+                        <strong>Kampioensduif</strong>
+                        <span class="champion-badge">Tweede Klasse</span>
+                    </div>
+                </div>
+                <div class="bird-card">
+                    <img src="placeholder-young.jpg" alt="Jonge vogel">
+                    <div class="bird-info">
+                        <strong>Beloftevolle Jongen</strong>
+                        <span class="champion-badge">Jongsten Categorie</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="prestaties">
+            <h3>Uitmuntende Prestaties</h3>
+            <ul class="achievements-list">
+                <li><strong>2024:</strong> Nationaal Kampioen - Belgische Grasparkieten Club</li>
+                <li><strong>2023:</strong> Eerste Klasse - Nationale Tentoonstelling</li>
+                <li><strong>2022:</strong> Gouden Medaille - Regionale Wedstrijd</li>
+                <li><strong>2021:</strong> Ereplaats - Jongen Categorie</li>
+            </ul>
+        </section>
+        
+        <section id="over">
+            <h3>Over Mij</h3>
+            <p>Mijn naam is Bert Raeymaekers en ik ben een gepassioneerde grasparkietkweker met lidmaatschap bij de Belgische Grasparkieten Club (BGC).</p>
+            <br>
+            <p>Met jarenlange ervaring in de fokkerij, leg ik mij toe op het ontwikkelen van hoogwaardige grasparkieten die zowel qua uiterlijk als karakter voldoen aan de strengste standaarden.</p>
+            <br>
+            <p>Elk jaar neem ik deel aan nationale en regionale tentoonstellingen waar mijn vogels uitstekende prestaties leveren.</p>
+        </section>
+        
+        <section id="contact" class="contact-section">
+            <h3>Contacteer Mij</h3>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>Ledennummer:</strong> BGC BR23<br>
+                    <strong>Vereeniging:</strong> Belgische Grasparkieten Club
+                </div>
+                <div class="contact-item">
+                    <strong>Email:</strong> [uw-email@voorbeeld.com]<br>
+                    <strong>Social:</strong> @schilduil (X/Twitter)
+                </div>
+            </div>
+            <p style="margin-top: 1.5rem; font-style: italic;">Geïnteresseerd in kwaliteitsvol grasparkietras? Neem contact op!</p>
+        </section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2024 Bert Raeymaekers - BGC BR23 | Alle rechten voorbehouden</p>
+        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Belgische Grasparkieten Club vzw</p>
+    </footer>
+</body>
+</html>
